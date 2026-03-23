@@ -1,0 +1,22 @@
+[project]
+name = "amplifier-module-hooks-notify-webhook"
+version = "0.1.0"
+description = "Webhook transport for amplifier-bundle-notify — POSTs notify:turn-complete events to a configurable HTTP endpoint"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["aiohttp>=3.9"]
+
+[project.entry-points."amplifier.modules"]
+hooks-notify-webhook = "amplifier_module_hooks_notify_webhook:mount"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["amplifier_module_hooks_notify_webhook"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
